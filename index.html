@@ -1,4 +1,11 @@
-<!doctype html><html><head><meta charset=utf8><meta name=viewport content="width=device-width,initial-scale=1,viewport-fit=cover"><style>:root{color-scheme:light;box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}html{scroll-padding-top:env(safe-area-inset-top,0px)}body{margin:0;padding:0;font:14px -apple-system,BlinkMacSystemFont,sans-serif;background:#fff;color:#000}img{max-width:100%}[hidden]:not([hidden=until-found i]){display:none!important}</style></head><body>
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<style>[hidden]{display:none!important} img{max-width:100%} body{margin:0}</style>
+</head>
+<body>
 <title>Wenjie Zhang</title>
 <meta name="claude:viewport-fit-sides" content="cover">
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=IM+Fell+English:ital@0;1&family=IM+Fell+English+SC&family=Alegreya+Sans:wght@400;500;700&family=IBM+Plex+Mono:wght@400;500&family=IBM+Plex+Sans:ital,wght@0,400;0,500;0,600;0,700;1,400&display=swap">
@@ -204,7 +211,7 @@ footer{padding-block:24px; font-size:13px; color:#9aa6b0; background:#15212c}
       </div>
       <figure class="sim">
         <div class="sim-frame">
-          <img src="assets/side.gif" alt="Animation: particle paths enter a pipe, turn through a 90-degree bend, and spread apart after the bend">
+          <img src="side.gif" alt="Animation: particle paths enter a pipe, turn through a 90-degree bend, and spread apart after the bend">
         </div>
         <figcaption class="mono">90° elbow pipe · Re = 14,000 · particle paths from my simulation</figcaption>
       </figure>
@@ -231,7 +238,7 @@ footer{padding-block:24px; font-size:13px; color:#9aa6b0; background:#15212c}
       </div>
       <div class="cards">
         <a class="card" href="#glyph">
-          <div class="thumb"><img src="assets/glyph-pressure.png" alt="Cone glyphs placed along a 90-degree pipe bend"></div>
+          <div class="thumb"><img src="glyph-pressure.png" alt="Cone glyphs placed along a 90-degree pipe bend"></div>
           <div class="body">
             <p class="eyebrow">Research</p>
             <h3>Glyph Visualization for Turbulent Pipe Flow</h3>
@@ -240,7 +247,7 @@ footer{padding-block:24px; font-size:13px; color:#9aa6b0; background:#15212c}
           </div>
         </a>
         <a class="card" href="#water">
-          <div class="thumb"><img src="assets/elbow-game.png" alt="Elbow Room game: water flowing through wooden pipes around rocks on a green meadow"></div>
+          <div class="thumb"><img src="elbow-game.png" alt="Elbow Room game: water flowing through wooden pipes around rocks on a green meadow"></div>
           <div class="body">
             <p class="eyebrow">Graphics · GLSL · WebGL2</p>
             <h3>Elbow Room: A Water-Flow Game</h3>
@@ -249,7 +256,7 @@ footer{padding-block:24px; font-size:13px; color:#9aa6b0; background:#15212c}
           </div>
         </a>
         <a class="card" href="#ocr">
-          <div class="thumb"><img src="assets/ocr-sample.png" alt="A sample insurance policy with OCR text boxes: blue boxes around every text line, orange boxes around extracted fields such as policy number, name and sum insured"></div>
+          <div class="thumb"><img src="ocr-sample.png" alt="A sample insurance policy with OCR text boxes: blue boxes around every text line, orange boxes around extracted fields such as policy number, name and sum insured"></div>
           <div class="body">
             <p class="eyebrow">Industry</p>
             <h3>OCR for Insurance Document Extraction</h3>
@@ -274,25 +281,25 @@ footer{padding-block:24px; font-size:13px; color:#9aa6b0; background:#15212c}
       </div>
       <div class="figrow two">
         <figure>
-          <div class="frame"><img src="assets/cone.png" alt="One cone glyph: the center line is the local pipe direction, the dark line is the flow direction, and the opening is the deviation angle between them"></div>
+          <div class="frame"><img src="cone.png" alt="One cone glyph: the center line is the local pipe direction, the dark line is the flow direction, and the opening is the deviation angle between them"></div>
           <figcaption>The glyph. The opening shows how far the flow turns away from the pipe direction; the color shows which force dominates.</figcaption>
         </figure>
         <figure>
-          <div class="frame"><img src="assets/validation.png" alt="Velocity profile across the pipe: my simulation compared with Zhang et al. 2022, Tanaka et al. 2012, Kim et al. 2014, and the Sudo et al. 1998 experiment"></div>
+          <div class="frame"><img src="validation.png" alt="Velocity profile across the pipe: my simulation compared with Zhang et al. 2022, Tanaka et al. 2012, Kim et al. 2014, and the Sudo et al. 1998 experiment"></div>
           <figcaption>Validation. My simulation (blue line) follows published CFD results and the Sudo et al. (1998) experiment.</figcaption>
         </figure>
       </div>
       <div class="figrow three">
         <figure>
-          <div class="frame"><img src="assets/glyph-pressure.png" alt="Pressure-dominant cones, clustered near the outer side of the bend"></div>
+          <div class="frame"><img src="glyph-pressure.png" alt="Pressure-dominant cones, clustered near the outer side of the bend"></div>
           <figcaption class="finding"><span class="dot" style="background:#5ab4e8" aria-hidden="true"></span><span><b>Pressure</b> dominates near the outer bend.</span></figcaption>
         </figure>
         <figure>
-          <div class="frame"><img src="assets/glyph-convection.png" alt="Convection-dominant cones, in the core flow just after the bend"></div>
+          <div class="frame"><img src="glyph-convection.png" alt="Convection-dominant cones, in the core flow just after the bend"></div>
           <figcaption class="finding"><span class="dot" style="background:#d9579e" aria-hidden="true"></span><span><b>Convection</b> dominates in the core flow.</span></figcaption>
         </figure>
         <figure>
-          <div class="frame"><img src="assets/glyph-viscous.png" alt="Viscous-dominant cones, a small cluster near the inner side after the bend"></div>
+          <div class="frame"><img src="glyph-viscous.png" alt="Viscous-dominant cones, a small cluster near the inner side after the bend"></div>
           <figcaption class="finding"><span class="dot" style="background:#9ccc2e" aria-hidden="true"></span><span><b>Viscous effect</b> shows near the inner recirculation.</span></figcaption>
         </figure>
       </div>
@@ -376,7 +383,7 @@ footer{padding-block:24px; font-size:13px; color:#9aa6b0; background:#15212c}
         <div class="fact"><h3>Results</h3><p>Improved document extraction accuracy by 17.4% through data preprocessing and model fine-tuning, in a production system for user-uploaded policies.</p></div>
       </div>
       <figure>
-        <div class="frame"><img src="assets/ocr-sample.png" alt="A sample insurance policy with OCR text boxes: blue boxes around every text line, orange boxes around extracted fields such as policy number, name, dates, sum insured, premium and beneficiary"></div>
+        <div class="frame"><img src="ocr-sample.png" alt="A sample insurance policy with OCR text boxes: blue boxes around every text line, orange boxes around extracted fields such as policy number, name, dates, sum insured, premium and beneficiary"></div>
         <figcaption>A sample policy with made-up data. Blue boxes are detected text lines; orange boxes are the fields the system extracts.</figcaption>
       </figure>
     </article>
@@ -897,4 +904,5 @@ footer{padding-block:24px; font-size:13px; color:#9aa6b0; background:#15212c}
 </script>
 
 
-</body></html>
+</body>
+</html>
