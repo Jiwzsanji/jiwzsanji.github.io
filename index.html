@@ -1,0 +1,917 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<style>[hidden]{display:none!important} img{max-width:100%} body{margin:0}</style>
+</head>
+<body>
+<title>Wenjie Zhang</title>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=IM+Fell+English:ital@0;1&family=IM+Fell+English+SC&family=Alegreya+Sans:wght@400;500;700&family=IBM+Plex+Mono:wght@400;500&family=IBM+Plex+Sans:ital,wght@0,400;0,500;0,600;0,700;1,400&display=swap">
+<style>
+:root{
+  --bg:#ffffff; --bg-alt:#f5f4f1; --fg:#15212c; --muted:#56616b; --line:#e2dfd9;
+  --accent:#d73f09; --accent-text:#b3350a; --flow:#2b6a99; --flow-soft:#e8f0f7;
+  --figure:#fafafa; --on-accent:#ffffff;
+  --sans:'IBM Plex Sans', 'Helvetica Neue', Arial, sans-serif;
+  --mono:'IBM Plex Mono', ui-monospace, Menlo, Consolas, monospace;
+}
+@media (prefers-color-scheme: dark){:root:not([data-theme="light"]){
+  --bg:#12181e; --bg-alt:#18212a; --fg:#e9edf0; --muted:#a3adb6; --line:#2b3640;
+  --accent:#f0632b; --accent-text:#ff8a57; --flow:#7ab3de; --flow-soft:#1c2c3a;
+  --figure:#f4f4f2; --on-accent:#ffffff; color-scheme:dark}}
+:root[data-theme="dark"]{
+  --bg:#12181e; --bg-alt:#18212a; --fg:#e9edf0; --muted:#a3adb6; --line:#2b3640;
+  --accent:#f0632b; --accent-text:#ff8a57; --flow:#7ab3de; --flow-soft:#1c2c3a;
+  --figure:#f4f4f2; --on-accent:#ffffff; color-scheme:dark}
+
+*{box-sizing:border-box}
+body{background:var(--bg); color:var(--fg); font-family:var(--sans); font-size:17px; line-height:1.6}
+h1,h2,h3{text-wrap:balance; margin:0; line-height:1.2}
+p{margin:0}
+a{color:var(--accent-text)}
+a:focus-visible,button:focus-visible{outline:3px solid var(--flow); outline-offset:3px; border-radius:4px}
+.wrap{max-width:1160px; margin:0 auto; padding-left:max(16px, env(safe-area-inset-left,0px)); padding-right:max(16px, env(safe-area-inset-right,0px))}
+.band{background:var(--bg-alt)}
+.section{padding-block:88px; display:flex; flex-direction:column; gap:36px}
+.eyebrow{font-family:var(--mono); font-size:13px; letter-spacing:.12em; text-transform:uppercase; color:var(--accent-text)}
+.lead{font-size:19px; color:var(--muted); max-width:62ch}
+.mono{font-family:var(--mono); font-size:13px; color:var(--muted)}
+
+/* header */
+body::before{content:""; position:fixed; inset:0 0 auto; height:env(safe-area-inset-top,0px); z-index:10; background:var(--bg)}
+header{position:sticky; top:env(safe-area-inset-top,0px); z-index:9; background:var(--bg); border-bottom:1px solid var(--line)}
+nav{display:flex; flex-wrap:wrap; align-items:center; justify-content:space-between; gap:8px 24px; padding-block:14px}
+.brand{font-weight:700; font-size:19px; color:var(--fg); text-decoration:none}
+.navlinks{display:flex; flex-wrap:wrap; gap:4px 22px}
+.navlinks a{color:var(--fg); text-decoration:none; font-weight:500; font-size:15px; padding:6px 0}
+.navlinks a:hover{color:var(--accent-text)}
+
+/* hero */
+.hero{display:grid; grid-template-columns:minmax(0,1.5fr) minmax(0,1fr); gap:56px; align-items:center; padding-block:80px 88px}
+.hero h1{font-size:clamp(34px, 5vw, 56px); font-weight:600; letter-spacing:-.01em}
+.hero-text{display:flex; flex-direction:column; gap:22px; min-width:0}
+.buttons{display:flex; flex-wrap:wrap; gap:12px; margin-top:6px}
+.btn{display:inline-block; padding:13px 22px; border-radius:8px; font-weight:600; font-size:16px; text-decoration:none; border:2px solid var(--fg); color:var(--fg)}
+.btn.primary{background:var(--accent); border-color:var(--accent); color:var(--on-accent)}
+.btn:hover{opacity:.88}
+.sim{margin:0; display:flex; flex-direction:column; gap:10px; min-width:0}
+.sim-frame{background:var(--figure); border:1px solid var(--line); border-radius:14px; padding:20px; display:flex; justify-content:center}
+.sim-frame img{width:260px; height:auto; display:block}
+
+/* about */
+.split{display:grid; grid-template-columns:minmax(0,240px) minmax(0,1fr); gap:48px}
+.split h2{font-size:32px; font-weight:600}
+.prose{display:flex; flex-direction:column; gap:16px; font-size:18px; max-width:66ch}
+
+/* project cards */
+.cards{display:grid; grid-template-columns:repeat(3, minmax(0,1fr)); gap:24px}
+.card{display:flex; flex-direction:column; border:1px solid var(--line); border-radius:14px; overflow:hidden; background:var(--bg); text-decoration:none; color:var(--fg); transition:transform .15s ease, border-color .15s ease}
+.card:hover{transform:translateY(-3px); border-color:var(--accent)}
+.card .thumb{height:200px; background:var(--figure); border-bottom:1px solid var(--line); display:flex; align-items:center; justify-content:center; overflow:hidden}
+.card .thumb img{width:100%; height:100%; object-fit:cover; display:block}
+.card .body{padding:24px; display:flex; flex-direction:column; gap:12px; flex-grow:1}
+.card h3{font-size:21px; font-weight:600}
+.card p{color:var(--muted); font-size:16px}
+.card .more{margin-top:auto; color:var(--accent-text); font-weight:600; font-size:15px}
+.thumb.water{background:var(--flow-soft)}
+.thumb .ph{padding:16px; text-align:center; font-size:14px; font-weight:600; color:var(--flow)}
+.thumb.doc .ph{color:var(--muted)}
+
+/* case studies */
+.case{border-top:1px solid var(--line); padding-block:72px; display:flex; flex-direction:column; gap:32px; scroll-margin-top:72px}
+.case-head{display:flex; flex-direction:column; gap:10px}
+.case-head h2{font-size:clamp(28px, 3.6vw, 38px); font-weight:600}
+.facts{display:grid; grid-template-columns:repeat(4, minmax(0,1fr)); gap:20px}
+.story{display:grid; grid-template-columns:repeat(3, minmax(0,1fr)); gap:28px; padding:24px 0 4px; border-top:1px dashed var(--line)}
+.story h3{font-family:var(--mono); font-size:12px; letter-spacing:.12em; text-transform:uppercase; color:var(--accent-text); font-weight:500; margin-bottom:8px}
+.story p{font-size:16px; line-height:1.6}
+.story p + p{margin-top:10px}
+.fact{display:flex; flex-direction:column; gap:8px; min-width:0}
+.fact h3{font-family:var(--mono); font-size:12px; letter-spacing:.12em; text-transform:uppercase; color:var(--muted); font-weight:500}
+.fact p{font-size:16px}
+.chips{display:flex; flex-wrap:wrap; gap:6px}
+.chip{font-size:13px; padding:3px 10px; border-radius:999px; background:var(--flow-soft); color:var(--flow); font-weight:500}
+.figrow{display:grid; gap:20px}
+.figrow.two{grid-template-columns:minmax(0,1fr) minmax(0,1fr)}
+.figrow.three{grid-template-columns:repeat(3, minmax(0,1fr))}
+figure{margin:0; display:flex; flex-direction:column; gap:10px; min-width:0}
+figure .frame{background:var(--figure); border:1px solid var(--line); border-radius:12px; overflow:hidden; display:flex; align-items:center; justify-content:center}
+figure .frame img{width:100%; height:auto; display:block}
+figcaption{font-size:14px; color:var(--muted)}
+.finding{display:flex; gap:10px; align-items:flex-start}
+.dot{width:12px; height:12px; border-radius:50%; flex:none; margin-top:6px}
+.frame.ph-box{aspect-ratio:16/9; max-width:100%; background:var(--flow-soft); color:var(--flow); font-weight:600; font-size:15px; text-align:center; padding:20px}
+.frame.ph-box.doc{background:var(--bg-alt); color:var(--muted)}
+
+/* experience */
+.timeline{display:flex; flex-direction:column}
+.row{display:flex; flex-wrap:wrap; justify-content:space-between; gap:4px 24px; padding-block:20px; border-bottom:1px solid var(--line)}
+.row:last-child{border-bottom:none}
+.row h3{font-size:18px; font-weight:600}
+.row .where{color:var(--muted); font-size:16px}
+.row .when{font-family:var(--mono); font-size:14px; color:var(--muted); font-variant-numeric:tabular-nums}
+
+/* skills */
+.skillgrid{display:grid; grid-template-columns:repeat(3, minmax(0,1fr)); gap:28px}
+.skillgrid h3{font-family:var(--mono); font-size:12px; letter-spacing:.12em; text-transform:uppercase; color:var(--accent-text); font-weight:500; margin-bottom:10px}
+.skillgrid ul{list-style:none; padding:0; margin:0; display:flex; flex-direction:column; gap:6px}
+
+/* contact */
+.contact{background:#15212c; color:#eef1f3}
+.contact .section{gap:24px}
+.contact h2{font-size:34px; font-weight:600}
+.contact p{color:#c3ccd4}
+.contact .btn{border-color:#eef1f3; color:#eef1f3}
+.contact .btn.primary{background:#d73f09; border-color:#d73f09; color:#ffffff}
+.contact-row{display:flex; flex-wrap:wrap; gap:12px}
+footer{padding-block:24px; font-size:13px; color:#9aa6b0; background:#15212c}
+
+@media (max-width: 900px){
+  .hero{grid-template-columns:minmax(0,1fr); gap:36px; padding-block:56px}
+  .cards,.skillgrid{grid-template-columns:minmax(0,1fr)}
+  .facts{grid-template-columns:repeat(2, minmax(0,1fr))}
+  .story{grid-template-columns:minmax(0,1fr)}
+  .figrow.three{grid-template-columns:minmax(0,1fr)}
+  .split{grid-template-columns:minmax(0,1fr); gap:20px}
+}
+@media (max-width: 560px){
+  .facts,.figrow.two{grid-template-columns:minmax(0,1fr)}
+  .section{padding-block:64px}
+}
+@media (prefers-reduced-motion: reduce){.card{transition:none}.card:hover{transform:none}}
+</style>
+<style>
+/* game */
+.eg{--ink:#33402e; --text:#2f3b2c; --muted:#66745e; --paper:#fbf8ee; --paper-2:#f1ecd9; --leaf:#5b8a3c; --leaf-dk:#3f6a2a; --sky:#5aa8b4; --line:#cfd8bf;
+  --egdisplay:'IM Fell English SC','IM Fell English',Georgia,serif; --egserif:'IM Fell English',Georgia,serif; --egsans:'Alegreya Sans','Trebuchet MS',Arial,sans-serif;
+  background:#eef3e6; border-radius:14px; padding:20px; color:var(--text); font-family:var(--egsans); display:flex; flex-direction:column; gap:12px}
+.eg .eg-title{font-family:var(--egdisplay); font-size:28px; color:var(--leaf-dk); line-height:1.1}
+.eg .eg-sub{font-family:var(--egserif); font-style:italic; color:var(--muted); font-size:17px}
+.eg .game{display:grid; grid-template-columns:minmax(0,1fr) minmax(0,300px); gap:20px; align-items:start}
+.eg .board{display:flex; flex-direction:column; gap:10px; min-width:0}
+.eg .frame{position:relative; width:100%; aspect-ratio:8/5; border-radius:8px; overflow:hidden; background:#9cbf7a; box-shadow:0 0 0 2px var(--ink), 0 0 0 6px #e8dcc0, 0 0 0 8px var(--ink)}
+.eg canvas{display:block; width:100%; height:100%; touch-action:none; cursor:pointer}
+.eg .marker{position:absolute; font-family:var(--egdisplay); font-size:clamp(11px,1.4vw,14px); color:var(--ink); background:rgba(251,248,238,.9); border:1.5px solid var(--ink); padding:2px 8px; border-radius:3px; pointer-events:none; transform:translateY(-50%); white-space:nowrap}
+.eg .marker.in{left:6px} .eg .marker.out{right:6px}
+.eg .error{position:absolute; inset:0; display:flex; align-items:center; justify-content:center; text-align:center; padding:24px; font-family:var(--egserif); font-size:17px; background:rgba(251,248,238,.92); color:var(--ink); margin:0}
+.eg .error[hidden]{display:none}
+.eg .howto{font-family:var(--egserif); font-style:italic; color:var(--muted); font-size:15px; margin-top:6px}
+.eg .ledger{background:var(--paper); border-radius:6px; padding:18px; display:flex; flex-direction:column; gap:16px; min-width:0; box-shadow:0 0 0 1.5px var(--ink);
+  background-image:repeating-linear-gradient(0deg, rgba(91,138,60,.07) 0 1px, transparent 1px 26px)}
+.eg .ledger h2{font-family:var(--egdisplay); font-size:21px; color:var(--leaf-dk); font-weight:400; margin:0}
+.eg .sect{display:flex; flex-direction:column; gap:10px}
+.eg .sect + .sect{border-top:1.5px dashed var(--line); padding-top:14px}
+.eg .pieces{display:grid; grid-template-columns:repeat(3,minmax(0,1fr)); gap:8px}
+.eg .piece{display:flex; flex-direction:column; align-items:center; gap:4px; padding:8px 4px 6px; background:var(--paper-2); border:1.5px solid #c9c3a8; border-radius:6px; cursor:pointer; color:var(--text); font:500 12.5px var(--egsans); min-height:44px}
+.eg .piece svg{width:38px; height:38px}
+.eg .piece[aria-pressed="true"]{background:#e6f0d8; border-color:var(--leaf); box-shadow:inset 0 0 0 1.5px var(--leaf)}
+.eg .gauge{display:flex; flex-direction:column; gap:4px}
+.eg .gauge-top{display:flex; justify-content:space-between; align-items:baseline; gap:8px}
+.eg .gauge-label{font-family:var(--egserif); font-size:18px}
+.eg .gauge-num{font-family:var(--egdisplay); font-size:28px; font-variant-numeric:tabular-nums; color:var(--sky)}
+.eg .bar{height:12px; border:1.5px solid var(--ink); border-radius:6px; background:#fff; overflow:hidden}
+.eg .bar span{display:block; height:100%; width:0%; background:repeating-linear-gradient(45deg,#6fb8c2 0 6px,#5aa8b4 6px 12px); transition:width .4s ease}
+.eg .small{font-size:13.5px; color:var(--muted); margin:0}
+.eg .stars{font-size:28px; letter-spacing:4px; color:#e3a83a; line-height:1; margin:0}
+.eg .stars .off{color:#dcd9c6}
+.eg .msg{font-family:var(--egserif); font-style:italic; font-size:15.5px; color:var(--leaf-dk); min-height:3em; margin:0}
+.eg .row-btns{display:grid; grid-template-columns:repeat(2,minmax(0,1fr)); gap:8px}
+.eg .eg-btn{font:700 14px var(--egsans); padding:10px; border-radius:6px; border:1.5px solid var(--ink); background:transparent; color:var(--ink); cursor:pointer; min-height:44px}
+.eg .eg-btn[aria-pressed="true"]{background:var(--leaf); border-color:var(--leaf); color:#fff}
+.eg button:focus-visible{outline:3px solid var(--sky); outline-offset:2px}
+@media (max-width:900px){ .eg .game{grid-template-columns:minmax(0,1fr)} }
+@media (prefers-reduced-motion: reduce){ .eg .bar span{transition:none} }
+</style>
+
+<header>
+  <div class="wrap">
+    <nav aria-label="Main">
+      <a class="brand" href="#top">Wenjie Zhang</a>
+      <div class="navlinks">
+        <a href="#about">About</a>
+        <a href="#projects">Projects</a>
+        <a href="#experience">Experience</a>
+        <a href="#skills">Skills</a>
+        <a href="#contact">Resume &amp; Contact</a>
+      </div>
+    </nav>
+  </div>
+</header>
+
+<main id="top">
+  <div class="wrap">
+    <section class="hero" aria-labelledby="hero-title">
+      <div class="hero-text">
+        <p class="eyebrow">Visualization software engineer</p>
+        <h1 id="hero-title">I make simulation data easier to see and understand.</h1>
+        <p class="lead">MS in Computer Science at Oregon State University. Software developer turned visualization researcher, working with fluid simulation data.</p>
+        <div class="buttons">
+          <a class="btn primary" href="#projects">See my projects</a>
+          <a class="btn" href="#contact">Contact me</a>
+        </div>
+      </div>
+      <figure class="sim">
+        <div class="sim-frame">
+          <img src="side.gif" alt="Animation: particle paths enter a pipe, turn through a 90-degree bend, and spread apart after the bend">
+        </div>
+        <figcaption class="mono">90° elbow pipe · Re = 14,000 · particle paths from my simulation</figcaption>
+      </figure>
+    </section>
+  </div>
+
+  <div class="band" id="about">
+    <div class="wrap">
+      <section class="section split" aria-labelledby="about-title">
+        <h2 id="about-title">About</h2>
+        <div class="prose">
+          <p>My name is Wenjie Zhang, and I am a master’s student in Computer Science at Oregon State University. I have about three and a half years of software development experience and now focus on scientific visualization.</p>
+          <p>I want to become a visualization software engineer and build tools that help people understand their data.</p>
+        </div>
+      </section>
+    </div>
+  </div>
+
+  <div class="wrap" id="projects">
+    <section class="section" aria-labelledby="projects-title">
+      <div class="case-head">
+        <h2 id="projects-title" style="font-size:32px;font-weight:600">Projects</h2>
+        <p class="lead">Here are three projects from my research, my coursework, and my industry work.</p>
+      </div>
+      <div class="cards">
+        <a class="card" href="#glyph">
+          <div class="thumb"><img src="glyph-pressure.png" alt="Cone glyphs placed along a 90-degree pipe bend"></div>
+          <div class="body">
+            <p class="eyebrow">Research</p>
+            <h3>Glyph Visualization for Turbulent Pipe Flow</h3>
+            <p>I ran simulations in ANSYS and designed glyphs that show related flow information together.</p>
+            <span class="more">Read case study →</span>
+          </div>
+        </a>
+        <a class="card" href="#water">
+          <div class="thumb"><img src="elbow-game.png" alt="Elbow Room game: water flowing through wooden pipes around rocks on a green meadow"></div>
+          <div class="body">
+            <p class="eyebrow">Graphics · GLSL · WebGL2</p>
+            <h3>Elbow Room: A Water-Flow Game</h3>
+            <p>A pipe puzzle with real fluid simulation on the GPU. Sharp bends spin the water into whirlpools; players find the smoothest path.</p>
+            <span class="more">Play it →</span>
+          </div>
+        </a>
+        <a class="card" href="#ocr">
+          <div class="thumb"><img src="ocr-sample.png" alt="A sample insurance policy with OCR text boxes: blue boxes around every text line, orange boxes around extracted fields such as policy number, name and sum insured"></div>
+          <div class="body">
+            <p class="eyebrow">Industry</p>
+            <h3>OCR for Insurance Document Extraction</h3>
+            <p>I worked on an OCR system that extracts information from insurance policies and PDF documents.</p>
+            <span class="more">Read case study →</span>
+          </div>
+        </a>
+      </div>
+    </section>
+
+    <article class="case" id="glyph" aria-labelledby="glyph-title">
+      <div class="case-head">
+        <p class="eyebrow">Case study · Research</p>
+        <h2 id="glyph-title">Glyph Visualization for Turbulent Pipe Flow</h2>
+        <p class="lead">When flow turns through a pipe bend, it forms a pair of swirls called Dean vortices. They add pressure loss, so pumps need more energy.</p>
+      </div>
+      <div class="facts">
+        <div class="fact"><h3>Problem</h3><p>A simulation produces velocity, pressure, and viscous stress. Engineers usually view them one at a time, which can’t show how they work together.</p></div>
+        <div class="fact"><h3>My role</h3><p>I ran the simulation, validated it against published data, and designed and implemented the glyph.</p></div>
+        <div class="fact"><h3>Tools</h3><div class="chips"><span class="chip">ANSYS Fluent</span><span class="chip">Realizable k-ε</span><span class="chip">Python</span><span class="chip">Dash</span></div></div>
+        <div class="fact"><h3>Results</h3><p>One view shows how far the flow turns and which force drives it at each point.</p></div>
+      </div>
+      <div class="story">
+        <div><h3>How I built it</h3><p>I modeled a 90° elbow pipe at Reynolds number 14,000 in ANSYS Fluent, with about 4.35 million mesh nodes. I compared two turbulence models, SST k-ω and Realizable k-ε, with the Sudo et al. experiment, and used Realizable k-ε for the final results. I used PyFluent on the OSU HPC cluster to export the data automatically.</p><p>At each point, I computed the pressure, convection, and viscous forces, projected each one onto the direction of the turn, and colored the cone by the biggest one. I built the interactive view in Dash.</p></div>
+        <div><h3>What was hard</h3><p>There are many points and three forces at each point. If I draw everything, nobody can read it. So I only show the strongest force, and the cone is darker when one force clearly wins and lighter when the forces are close.</p><p>I lose some detail at each point, but now you can read the whole pipe at once. Next, I want to show how the three forces work together, not only the strongest one.</p></div>
+        <div><h3>What I learned</h3><p>I learned to start from the question engineers really ask, “why does the flow turn here?”, and design the picture around that question.</p><p>I can bring this to a team that builds tools for simulation data: I understand the physics, I can check that the data is correct, and I can turn it into a view people can explore.</p></div>
+      </div>
+      <div class="figrow two">
+        <figure>
+          <div class="frame"><img src="cone.png" alt="One cone glyph: the center line is the local pipe direction, the dark line is the flow direction, and the opening is the deviation angle between them"></div>
+          <figcaption>The glyph. The opening shows how far the flow turns away from the pipe direction; the color shows which force dominates.</figcaption>
+        </figure>
+        <figure>
+          <div class="frame"><img src="validation.png" alt="Velocity profile across the pipe: my simulation compared with Zhang et al. 2022, Tanaka et al. 2012, Kim et al. 2014, and the Sudo et al. 1998 experiment"></div>
+          <figcaption>Validation. My simulation (blue line) follows published CFD results and the Sudo et al. (1998) experiment.</figcaption>
+        </figure>
+      </div>
+      <div class="figrow three">
+        <figure>
+          <div class="frame"><img src="glyph-pressure.png" alt="Pressure-dominant cones, clustered near the outer side of the bend"></div>
+          <figcaption class="finding"><span class="dot" style="background:#5ab4e8" aria-hidden="true"></span><span><b>Pressure</b> dominates near the outer bend.</span></figcaption>
+        </figure>
+        <figure>
+          <div class="frame"><img src="glyph-convection.png" alt="Convection-dominant cones, in the core flow just after the bend"></div>
+          <figcaption class="finding"><span class="dot" style="background:#d9579e" aria-hidden="true"></span><span><b>Convection</b> dominates in the core flow.</span></figcaption>
+        </figure>
+        <figure>
+          <div class="frame"><img src="glyph-viscous.png" alt="Viscous-dominant cones, a small cluster near the inner side after the bend"></div>
+          <figcaption class="finding"><span class="dot" style="background:#9ccc2e" aria-hidden="true"></span><span><b>Viscous effect</b> shows near the inner recirculation.</span></figcaption>
+        </figure>
+      </div>
+    </article>
+
+    <article class="case" id="water" aria-labelledby="water-title">
+      <div class="case-head">
+        <p class="eyebrow">Case study · Graphics · GLSL · WebGL2</p>
+        <h2 id="water-title">Elbow Room: A Water-Flow Game</h2>
+        <p class="lead">It started as my water wave shader for CS 457. I rebuilt it as a game where the water follows real fluid physics, so players can see how pipe shape changes the flow.</p>
+      </div>
+      <div class="facts">
+        <div class="fact"><h3>Problem</h3><p>Show, in a way anyone can play with, why sharp pipe bends waste energy: the flow separates and spins into whirlpools.</p></div>
+        <div class="fact"><h3>My role</h3><p>I designed the game and wrote the fluid solver and rendering in GLSL shaders.</p></div>
+        <div class="fact"><h3>Tools</h3><div class="chips"><span class="chip">GLSL</span><span class="chip">WebGL2</span><span class="chip">JavaScript</span></div></div>
+        <div class="fact"><h3>Results</h3><p>Navier–Stokes solved live on a 192 × 120 grid. Scoring uses “dead water”, the share of the pipe where flow stalls.</p></div>
+      </div>
+      <div class="story">
+        <div><h3>How I built it</h3><p>Every frame, the GPU moves the water forward, adds viscosity, keeps small swirls alive with vorticity confinement, and solves for pressure so the water does not compress. The pipe walls are stored as a distance texture, so the water knows where the walls are.</p><p>All of this runs in GLSL fragment shaders on float textures, so it stays smooth in the browser.</p></div>
+        <div><h3>What was hard</h3><p>At first I wanted to score players by pressure loss. But the pressure from my solver was not accurate enough, and the score jumped around a lot.</p><p>So I changed the score to “dead water”, the share of the pipe where water stops or spins in place. It is stable, and players can see it on the screen with the swirl view.</p></div>
+        <div><h3>What I learned</h3><p>My first shader only drew waves. In this version, I learned how to run a real physics simulation on the GPU and keep it fast enough for people to play with.</p><p>This is useful for interactive visualization, where users need to see the result right away when they change something.</p></div>
+      </div>
+      <div class="eg" id="game">
+        <p class="eg-title">Try it</p>
+        <p class="eg-sub">Lay pipe from the pump to the tank. Find the gentlest path.</p>
+  <section class="game" aria-label="Game">
+    <div class="board">
+      <div class="frame" id="frame">
+        <canvas id="c" aria-label="Pipe board. Click a tile to place the selected piece; click it again to rotate."></canvas>
+        <span class="marker in" id="mIn">Pump ▸</span>
+        <span class="marker out" id="mOut">▸ Tank</span>
+        <p class="error" id="err" hidden></p>
+      </div>
+      <p class="howto">Pick a piece, then click a tile to lay it. Click the same tile again to turn it. Press R to turn the tile under the cursor.</p>
+    </div>
+
+    <aside class="ledger" aria-label="Workshop">
+      <div class="sect">
+        <h2>Pieces</h2>
+        <div class="pieces" id="pieces">
+          <button class="piece" data-p="1" aria-pressed="false" title="Straight pipe">
+            <svg viewBox="0 0 40 40" aria-hidden="true"><path class="pipe" d="M2 20H38" stroke="#33402e" stroke-width="13" fill="none"/><path class="water" d="M2 20H38" stroke="#6fc0c4" stroke-width="7" fill="none"/></svg>Straight</button>
+          <button class="piece" data-p="2" aria-pressed="true" title="Sharp bend">
+            <svg viewBox="0 0 40 40" aria-hidden="true"><path class="pipe" d="M2 20H20V38" stroke="#33402e" stroke-width="13" fill="none" stroke-linejoin="miter"/><path class="water" d="M2 20H20V38" stroke="#6fc0c4" stroke-width="7" fill="none" stroke-linejoin="miter"/></svg>Sharp bend</button>
+          <button class="piece" data-p="3" aria-pressed="false" title="Smooth bend">
+            <svg viewBox="0 0 40 40" aria-hidden="true"><path class="pipe" d="M2 20A18 18 0 0 1 20 38" stroke="#33402e" stroke-width="13" fill="none"/><path class="water" d="M2 20A18 18 0 0 1 20 38" stroke="#6fc0c4" stroke-width="7" fill="none"/></svg>Smooth bend</button>
+          <button class="piece" data-p="4" aria-pressed="false" title="Sharp bend with a guide vane">
+            <svg viewBox="0 0 40 40" aria-hidden="true"><path class="pipe" d="M2 20H20V38" stroke="#33402e" stroke-width="13" fill="none" stroke-linejoin="miter"/><path class="water" d="M2 20H20V38" stroke="#6fc0c4" stroke-width="7" fill="none" stroke-linejoin="miter"/><path class="pipe" d="M5 14A21 21 0 0 1 26 35" stroke="#33402e" stroke-width="2" fill="none"/></svg>Bend + vane</button>
+          <button class="piece" data-p="0" aria-pressed="false" title="Remove a piece">
+            <svg viewBox="0 0 40 40" aria-hidden="true"><path class="pipe" d="M10 10L30 30M30 10L10 30" stroke="#c46d3d" stroke-width="4" fill="none"/></svg>Remove</button>
+        </div>
+      </div>
+
+      <div class="sect" aria-live="polite">
+        <div class="gauge">
+          <div class="gauge-top"><span class="gauge-label">Dead water</span><span class="gauge-num" id="effort">—</span></div>
+          <div class="bar"><span id="effortBar"></span></div>
+          <p class="small">Share of the pipe where water stalls or spins in place. More dead water means the pump wastes more energy, so try to keep it low.</p>
+        </div>
+        <div class="stars" id="stars" aria-label="No stars yet"><span class="off">★★★</span></div>
+        <p class="msg" id="msg"></p>
+        <p class="small" id="best"></p>
+      </div>
+
+      <div class="sect">
+        <div class="row-btns">
+          <button class="eg-btn" id="swirlView" aria-pressed="false">Show swirls</button>
+          <button class="eg-btn" id="reset">Start over</button>
+        </div>
+      </div>
+    </aside>
+  </section>
+      </div>
+    </article>
+
+    <article class="case" id="ocr" aria-labelledby="ocr-title">
+      <div class="case-head">
+        <p class="eyebrow">Case study · Industry · 2021–2024</p>
+        <h2 id="ocr-title">OCR for Insurance Document Extraction</h2>
+        <p class="lead">An optical character recognition system that extracts information from insurance policies and PDF tables, used by real customers.</p>
+      </div>
+      <div class="facts">
+        <div class="fact"><h3>Problem</h3><p>Insurance policies arrive as scanned images and PDFs, so their information has to be turned into text before anyone can search or use it.</p></div>
+        <div class="fact"><h3>My role</h3><p>I developed the OCR models: image preprocessing, text detection, recognition, and key information extraction. I trained and fine-tuned them with PaddleOCR, and evaluated the full pipeline on a test set.</p></div>
+        <div class="fact"><h3>Tools</h3><div class="chips"><span class="chip">PaddleOCR</span><span class="chip">PaddlePaddle</span><span class="chip">Python</span><span class="chip">Model fine-tuning</span><span class="chip">Image preprocessing</span></div></div>
+        <div class="fact"><h3>Results</h3><p>Improved document extraction accuracy by 17.4% through data preprocessing and model fine-tuning, in a production system for user-uploaded policies.</p></div>
+      </div>
+      <div class="story">
+        <div><h3>How I built it</h3><p>The pipeline has four steps. First, I preprocess the image so it is clean enough to read. Then the models find the text lines, read the text, and pick out the key fields, like policy number, name, dates, and premium (semantic entity recognition).</p><p>I fine-tuned the models on insurance policies with PaddleOCR, and I tested the whole pipeline on a test set, not only each model by itself. I also trained a model to extract tables from PDF documents, and worked with a cross-functional team to improve its accuracy.</p></div>
+        <div><h3>What was hard</h3><p>Users upload their own policies, so the image quality and the layouts are very different from one policy to another. A model that works on clean samples can fail on real uploads.</p><p>That is why I spent a lot of time on data preprocessing. Together with fine-tuning, it improved extraction accuracy by 17.4%.</p></div>
+        <div><h3>What I learned</h3><p>The extracted information goes to downstream analysis, so every error affects the people who use the data later.</p><p>This job taught me to work on a real product with real users, to measure the whole system, and to care about the data, not only the model. I bring the same habit to my visualization work.</p></div>
+      </div>
+      <figure>
+        <div class="frame"><img src="ocr-sample.png" alt="A sample insurance policy with OCR text boxes: blue boxes around every text line, orange boxes around extracted fields such as policy number, name, dates, sum insured, premium and beneficiary"></div>
+        <figcaption>A sample policy with made-up data. Blue boxes are detected text lines; orange boxes are the fields the system extracts.</figcaption>
+      </figure>
+    </article>
+  </div>
+
+  <div class="band" id="experience">
+    <div class="wrap">
+      <section class="section split" aria-labelledby="exp-title">
+        <h2 id="exp-title">Experience</h2>
+        <div class="timeline">
+          <div class="row"><div><h3>Teaching Assistant</h3><p class="where">Oregon State University · CS 475/575 Parallel Programming and CS 457 Computer Graphics Shaders, 120 students each</p></div><p class="when">Dec 2025 – Jun 2026</p></div>
+          <div class="row"><div><h3>Research Assistant, Financial Reporting</h3><p class="where">Oregon State University · automated the collection of 26,600 10-K filings and NLP keyword extraction</p></div><p class="when">Oct 2024 – present</p></div>
+          <div class="row"><div><h3>Software Engineer</h3><p class="where">Yandao Data and Technology, Shanghai · OCR for insurance policies, PDF table extraction</p></div><p class="when">Oct 2021 – Mar 2024</p></div>
+          <div class="row"><div><h3>Software Engineer</h3><p class="where">Tongen Engineering Technology, Shanghai · monitoring system and engineering toolbox</p></div><p class="when">May 2020 – Aug 2021</p></div>
+        </div>
+      </section>
+    </div>
+  </div>
+
+  <div class="wrap" id="skills">
+    <section class="section split" aria-labelledby="skills-title">
+      <h2 id="skills-title">Skills</h2>
+      <div class="skillgrid">
+        <div><h3>Programming</h3><ul><li>Python, C++, C, Java</li><li>GLSL, OpenGL</li><li>MySQL, MongoDB, Redis</li></ul></div>
+        <div><h3>Visualization &amp; graphics</h3><ul><li>Scientific visualization</li><li>Glyph design</li><li>GPU programming</li></ul></div>
+        <div><h3>Simulation &amp; ML</h3><ul><li>ANSYS Fluent (CFD)</li><li>PyTorch, PaddlePaddle, TensorFlow</li><li>Git, Docker, Linux</li></ul></div>
+      </div>
+    </section>
+  </div>
+</main>
+
+<div class="contact" id="contact">
+  <div class="wrap">
+    <section class="section" aria-labelledby="contact-title">
+      <h2 id="contact-title">Resume &amp; Contact</h2>
+      <p>Open to visualization software engineer roles.</p>
+      <div class="contact-row">
+        <a class="btn primary" href="resume.pdf" target="_blank" rel="noopener">Resume (PDF)</a>
+        <a class="btn" href="mailto:zhanwenj@oregonstate.edu" style="text-transform:none">zhanwenj@oregonstate.edu</a>
+        <a class="btn" href="https://github.com/Jiwzsanji" target="_blank" rel="noopener">GitHub</a>
+        <a class="btn" href="https://www.linkedin.com/in/wenjiezhang106612/" target="_blank" rel="noopener">LinkedIn</a>
+      </div>
+    </section>
+  </div>
+</div>
+<footer><div class="wrap">© 2026 Wenjie Zhang</div></footer>
+
+<script>
+(function(){
+  // ---------- level ----------
+  const COLS = 8, ROWS = 5, T = 24, SW = COLS * T, SH = ROWS * T, HW = 6;
+  const LEVEL = {
+    inRow: 1, outRow: 3,
+    rocks: [[3,1],[3,2],[6,1],[5,4],[0,4]],
+    start: [ [0,1,1,0],[1,1,1,0],[2,1,2,0],[2,2,1,1],[2,3,2,2],[3,3,1,0],[4,3,1,0],[5,3,1,0],[6,3,1,0],[7,3,1,0] ] // col,row,piece,rot
+  };
+  const BASE = {1:[3,1], 2:[3,2], 3:[3,2], 4:[3,2]};
+  let grid; // grid[row][col] = {p, r} | 'rock' | null
+  function freshGrid(){
+    grid = Array.from({length:ROWS}, () => Array(COLS).fill(null));
+    for(const [c,r] of LEVEL.rocks) grid[r][c] = 'rock';
+    for(const [c,r,p,rot] of LEVEL.start) grid[r][c] = {p, r:rot};
+  }
+  freshGrid();
+
+  function conns(cell){ return BASE[cell.p].map(d => (d + cell.r) % 4); }
+  function connected(){
+    let c = 0, r = LEVEL.inRow, from = 3, steps = 0;
+    while(steps++ < COLS * ROWS){
+      const cell = grid[r] && grid[r][c];
+      if(!cell || cell === 'rock') return false;
+      const cs = conns(cell);
+      if(!cs.includes(from)) return false;
+      const to = cs[0] === from ? cs[1] : cs[0];
+      if(c === COLS - 1 && r === LEVEL.outRow && to === 1) return true;
+      if(to === 0) r--; else if(to === 1) c++; else if(to === 2) r++; else c--;
+      if(c < 0 || c >= COLS || r < 0 || r >= ROWS) return false;
+      from = (to + 2) % 4;
+    }
+    return false;
+  }
+
+  function fluidIn(cell, x, y){
+    for(let k = 0; k < cell.r; k++){ const nx = y, ny = T - x; x = nx; y = ny; } // rotate back to base
+    const m = T / 2;
+    if(cell.p === 1) return Math.abs(y - m) < HW;
+    const sharp = (x <= m + HW && Math.abs(y - m) < HW) || (y >= m - HW && Math.abs(x - m) < HW);
+    const rc = Math.hypot(x, y - T);
+    if(cell.p === 2) return sharp;
+    if(cell.p === 3) return Math.abs(rc - m) < HW;
+    if(cell.p === 4) return sharp && !(Math.abs(rc - 15) < 1.3 && x > 2.5 && y < T - 2.5);
+    return false;
+  }
+
+  // ---------- geometry texture: R = signed distance (fluid < 0), G = type ----------
+  const geo = new Float32Array(SW * SH * 4);
+  const typeArr = new Uint8Array(SW * SH);
+  const sdfArr = new Float32Array(SW * SH);
+  let isConnected = false;
+  function buildGeo(){
+    isConnected = connected();
+    for(let y = 0; y < SH; y++) for(let x = 0; x < SW; x++){
+      const col = Math.floor(x / T), rowTop = ROWS - 1 - Math.floor(y / T);
+      const cell = grid[rowTop][col];
+      let t = 1;
+      if(cell === 'rock') t = 2;
+      else if(cell){
+        const lx = x - col * T + 0.5, ly = T - (y - Math.floor(y / T) * T + 0.5);
+        if(fluidIn(cell, lx, ly)) t = 0;
+      }
+      if(t === 0 && col === 0 && rowTop === LEVEL.inRow && x <= 1) t = 3;
+      if(t === 0 && col === COLS - 1 && rowTop === LEVEL.outRow && x >= SW - 2) t = 4;
+      typeArr[y * SW + x] = t;
+    }
+    const isF = i => typeArr[i] === 0 || typeArr[i] === 3 || typeArr[i] === 4;
+    const INF = 1e4;
+    const dIn = new Float32Array(SW * SH), dOut = new Float32Array(SW * SH);
+    for(let i = 0; i < SW * SH; i++){ dIn[i] = isF(i) ? INF : 0; dOut[i] = isF(i) ? 0 : INF; }
+    const pass = (d) => {
+      const a = 1, b = 1.4142;
+      for(let y = 0; y < SH; y++) for(let x = 0; x < SW; x++){
+        const i = y * SW + x; let v = d[i];
+        if(x > 0) v = Math.min(v, d[i - 1] + a);
+        if(y > 0){ v = Math.min(v, d[i - SW] + a); if(x > 0) v = Math.min(v, d[i - SW - 1] + b); if(x < SW - 1) v = Math.min(v, d[i - SW + 1] + b); }
+        d[i] = v;
+      }
+      for(let y = SH - 1; y >= 0; y--) for(let x = SW - 1; x >= 0; x--){
+        const i = y * SW + x; let v = d[i];
+        if(x < SW - 1) v = Math.min(v, d[i + 1] + a);
+        if(y < SH - 1){ v = Math.min(v, d[i + SW] + a); if(x < SW - 1) v = Math.min(v, d[i + SW + 1] + b); if(x > 0) v = Math.min(v, d[i + SW - 1] + b); }
+        d[i] = v;
+      }
+    };
+    pass(dIn); pass(dOut);
+    for(let i = 0; i < SW * SH; i++){
+      const s = isF(i) ? -(dIn[i] - 0.5) : (dOut[i] - 0.5);
+      sdfArr[i] = s;
+      geo[i * 4] = s; geo[i * 4 + 1] = typeArr[i]; geo[i * 4 + 2] = 0; geo[i * 4 + 3] = 1;
+    }
+  }
+
+  // ---------- WebGL ----------
+  const canvas = document.getElementById('c');
+  const errEl = document.getElementById('err');
+  const fail = m => { errEl.textContent = m; errEl.hidden = false; };
+  const gl = canvas.getContext('webgl2', {antialias:false, alpha:false});
+  if(!gl){ fail('This browser does not support WebGL2, so the water cannot run here.'); return; }
+  if(!gl.getExtension('EXT_color_buffer_float')){ fail('This device cannot render to float textures, so the water cannot run here.'); return; }
+
+  const HEAD = `#version 300 es
+  precision highp float; precision highp int;
+  uniform ivec2 uSize; uniform sampler2D uGeo;
+  out vec4 o;
+  float typ(ivec2 c){ c = clamp(c, ivec2(0), uSize - 1); return texelFetch(uGeo, c, 0).g; }
+  bool solid(ivec2 c){ float t = typ(c); return t > 0.5 && t < 2.5; }
+  vec4 bilerp(sampler2D t, vec2 p){
+    p -= 0.5; vec2 i = floor(p); vec2 f = p - i;
+    ivec2 a = clamp(ivec2(i), ivec2(0), uSize - 1), b = clamp(ivec2(i) + 1, ivec2(0), uSize - 1);
+    return mix(mix(texelFetch(t, ivec2(a.x,a.y), 0), texelFetch(t, ivec2(b.x,a.y), 0), f.x),
+               mix(texelFetch(t, ivec2(a.x,b.y), 0), texelFetch(t, ivec2(b.x,b.y), 0), f.x), f.y);
+  }
+  `;
+  const VERT = `#version 300 es
+  out vec2 vUv;
+  void main(){ vec2 p = vec2((gl_VertexID << 1) & 2, gl_VertexID & 2); vUv = p; gl_Position = vec4(p * 2.0 - 1.0, 0.0, 1.0); }`;
+
+  const ADVECT = HEAD + `
+  uniform sampler2D uVel, uSrc; uniform float uDt, uIn; uniform int uMode; uniform float uTime;
+  void main(){
+    ivec2 c = ivec2(gl_FragCoord.xy); float t = typ(c);
+    if(t > 0.5 && t < 2.5){ o = vec4(0.0); return; }
+    if(t > 2.5 && t < 3.5){
+      if(uMode == 0) o = vec4(uIn, 0.0, 0.0, 1.0);
+      else { float s = step(0.5, fract(float(c.y) / 5.0)); o = vec4(s, 0.0, 0.0, 1.0); }
+      return;
+    }
+    vec2 v = texelFetch(uVel, c, 0).xy;
+    vec2 p = vec2(c) + 0.5 - uDt * v;
+    o = bilerp(uSrc, p);
+  }`;
+
+  const FORCES = HEAD + `
+  uniform sampler2D uVel; uniform float uNu, uEps, uIn;
+  vec2 V(ivec2 c){ if(solid(c)) return vec2(0.0); c = clamp(c, ivec2(0), uSize - 1); return texelFetch(uVel, c, 0).xy; }
+  float W(ivec2 c){ return 0.5 * (V(c + ivec2(1,0)).y - V(c - ivec2(1,0)).y - V(c + ivec2(0,1)).x + V(c - ivec2(0,1)).x); }
+  void main(){
+    ivec2 c = ivec2(gl_FragCoord.xy); float t = typ(c);
+    if(t > 0.5 && t < 2.5){ o = vec4(0.0); return; }
+    if(t > 2.5 && t < 3.5){ o = vec4(uIn, 0.0, 0.0, 1.0); return; }
+    vec2 v = V(c);
+    vec2 lap = V(c + ivec2(1,0)) + V(c - ivec2(1,0)) + V(c + ivec2(0,1)) + V(c - ivec2(0,1)) - 4.0 * v;
+    v += uNu * lap;
+    float w = W(c);
+    vec2 g = 0.5 * vec2(abs(W(c + ivec2(1,0))) - abs(W(c - ivec2(1,0))), abs(W(c + ivec2(0,1))) - abs(W(c - ivec2(0,1))));
+    vec2 n = g / (length(g) + 1e-5);
+    v += uEps * vec2(n.y, -n.x) * w;
+    o = vec4(v, 0.0, 1.0);
+  }`;
+
+  const DIVERGE = HEAD + `
+  uniform sampler2D uVel;
+  vec2 V(ivec2 c){ if(solid(c)) return vec2(0.0); c = clamp(c, ivec2(0), uSize - 1); return texelFetch(uVel, c, 0).xy; }
+  void main(){
+    ivec2 c = ivec2(gl_FragCoord.xy);
+    if(solid(c)){ o = vec4(0.0); return; }
+    float d = 0.5 * (V(c + ivec2(1,0)).x - V(c - ivec2(1,0)).x + V(c + ivec2(0,1)).y - V(c - ivec2(0,1)).y);
+    o = vec4(d, 0.0, 0.0, 1.0);
+  }`;
+
+  const JACOBI = HEAD + `
+  uniform sampler2D uP, uDiv;
+  float P(ivec2 n, float pc){ ivec2 k = clamp(n, ivec2(0), uSize - 1); if(k != n || solid(k)) return pc; return texelFetch(uP, k, 0).x; }
+  void main(){
+    ivec2 c = ivec2(gl_FragCoord.xy); float t = typ(c);
+    if(t > 0.5 && t < 2.5){ o = vec4(0.0); return; }
+    if(t > 3.5){ o = vec4(0.0); return; }
+    float pc = texelFetch(uP, c, 0).x;
+    float s = P(c + ivec2(1,0), pc) + P(c - ivec2(1,0), pc) + P(c + ivec2(0,1), pc) + P(c - ivec2(0,1), pc);
+    o = vec4((s - texelFetch(uDiv, c, 0).x) * 0.25, 0.0, 0.0, 1.0);
+  }`;
+
+  const PROJECT = HEAD + `
+  uniform sampler2D uP, uVel; uniform float uIn;
+  float P(ivec2 n, float pc){ ivec2 k = clamp(n, ivec2(0), uSize - 1); if(k != n || solid(k)) return pc; return texelFetch(uP, k, 0).x; }
+  void main(){
+    ivec2 c = ivec2(gl_FragCoord.xy); float t = typ(c);
+    if(t > 0.5 && t < 2.5){ o = vec4(0.0); return; }
+    if(t > 2.5 && t < 3.5){ o = vec4(uIn, 0.0, 0.0, 1.0); return; }
+    float pc = texelFetch(uP, c, 0).x;
+    vec2 v = texelFetch(uVel, c, 0).xy - 0.5 * vec2(P(c + ivec2(1,0), pc) - P(c - ivec2(1,0), pc), P(c + ivec2(0,1), pc) - P(c - ivec2(0,1), pc));
+    o = vec4(v, 0.0, 1.0);
+  }`;
+
+  const DRAW = `#version 300 es
+  precision highp float; precision highp int;
+  uniform ivec2 uSize; uniform sampler2D uGeo, uDye, uVel;
+  uniform ivec2 uHover; uniform int uTile, uSwirl, uLive; uniform float uTime;
+  in vec2 vUv; out vec4 o;
+  float hash(vec2 p){ return fract(sin(dot(p, vec2(127.1, 311.7))) * 43758.5453); }
+  float noise(vec2 p){ vec2 i = floor(p), f = fract(p); f = f * f * (3.0 - 2.0 * f);
+    return mix(mix(hash(i), hash(i + vec2(1,0)), f.x), mix(hash(i + vec2(0,1)), hash(i + vec2(1,1)), f.x), f.y); }
+  vec4 bilerp(sampler2D t, vec2 p){
+    p -= 0.5; vec2 i = floor(p); vec2 f = p - i;
+    ivec2 a = clamp(ivec2(i), ivec2(0), uSize - 1), b = clamp(ivec2(i) + 1, ivec2(0), uSize - 1);
+    return mix(mix(texelFetch(t, ivec2(a.x,a.y), 0), texelFetch(t, ivec2(b.x,a.y), 0), f.x),
+               mix(texelFetch(t, ivec2(a.x,b.y), 0), texelFetch(t, ivec2(b.x,b.y), 0), f.x), f.y);
+  }
+  const vec3 INK = vec3(0.20, 0.25, 0.18);
+  void main(){
+    vec2 p = vUv * vec2(uSize);
+    ivec2 ci = clamp(ivec2(p), ivec2(0), uSize - 1);
+    float typ = texelFetch(uGeo, ci, 0).g;
+    float wob = (noise(p * 0.35) - 0.5) * 0.9 + (noise(p * 1.7) - 0.5) * 0.25;
+    float sd = bilerp(uGeo, p).r + wob;
+    float T = float(uTile);
+    vec2 q = p / T; vec2 tq = floor(q); vec2 fq = fract(q);
+
+    float n1 = noise(p * 0.06), n2 = noise(p * 0.21);
+    vec3 col = mix(vec3(0.60, 0.76, 0.47), vec3(0.70, 0.83, 0.55), n1);
+    float hatch = step(0.86, fract((p.x - p.y) * 0.16 + n2 * 0.7)) * smoothstep(0.5, 0.85, n1);
+    col = mix(col, vec3(0.50, 0.67, 0.40), hatch * 0.3);
+    vec2 fc = floor(p / 5.0);
+    if(hash(fc) > 0.975){
+      vec2 fp = fc * 5.0 + 2.5;
+      float d = length(p - fp);
+      vec3 petal = hash(fc + 1.3) > 0.5 ? vec3(0.98, 0.97, 0.92) : vec3(0.98, 0.85, 0.45);
+      if(d < 1.2) col = petal;
+      if(d < 0.45) col = vec3(0.93, 0.68, 0.25);
+    }
+    float edge = min(min(fq.x, 1.0 - fq.x), min(fq.y, 1.0 - fq.y));
+    if(edge < 0.012 && fract((p.x + p.y) * 0.22) < 0.5) col = mix(col, vec3(0.95, 0.97, 0.88), 0.28);
+
+    // rocks
+    if(typ > 1.5 && typ < 2.5){
+      vec2 tc = (tq + 0.5) * T;
+      vec2 dv = p - tc; float ang = atan(dv.y, dv.x);
+      float r = length(dv) - T * 0.36 - (noise(vec2(ang * 2.2, tq.x * 7.0 + tq.y * 3.0)) - 0.5) * 5.0 - wob;
+      float rsh = length(dv - vec2(1.5, -2.0)) - T * 0.36 - (noise(vec2(ang * 2.2, tq.x * 7.0 + tq.y * 3.0)) - 0.5) * 5.0;
+      if(rsh < 0.0 && r >= 0.0) col *= 0.82;
+      if(r < 0.0){
+        vec3 stone = vec3(0.80, 0.79, 0.74) * (0.88 + 0.2 * noise(p * 0.3));
+        float lit = clamp(0.5 - dot(normalize(dv + 0.001), vec2(0.6, -0.8)) * 0.5, 0.0, 1.0);
+        stone *= 0.82 + 0.25 * (1.0 - lit);
+        float h = step(0.82, fract((p.x - p.y) * 0.3 + noise(p * 0.5) * 0.5)) * smoothstep(0.35, 0.9, lit);
+        col = mix(stone, vec3(0.55, 0.57, 0.52), h * 0.5);
+        if(noise(p * 0.4 + 3.0) > 0.72) col = mix(col, vec3(0.55, 0.70, 0.40), 0.55);
+      }
+      if(abs(r) < 0.8) col = INK;
+    }
+
+    float WALL = 3.4;
+    if(sd >= 0.0 && sd < WALL && typ < 1.5){
+      vec3 wood = mix(vec3(0.80, 0.62, 0.40), vec3(0.88, 0.72, 0.50), noise(p * vec2(0.9, 0.25)));
+      wood *= 0.9 + 0.18 * smoothstep(0.6, 1.6, sd) * (1.0 - smoothstep(1.6, 2.8, sd));
+      col = wood;
+      if(sd < 0.75 || sd > WALL - 0.85) col = INK;
+    }
+
+    if(sd < 0.0){
+      vec3 deep = vec3(0.22, 0.56, 0.62);
+      vec3 light = vec3(0.70, 0.92, 0.89);
+      float dye = uLive == 1 ? clamp(bilerp(uDye, p).r, 0.0, 1.0) : 0.0;
+      vec3 w = mix(deep, light, dye * 0.85);
+      if(uSwirl == 1 && uLive == 1){
+        vec2 vr = bilerp(uVel, p + vec2(1,0)).xy, vl = bilerp(uVel, p - vec2(1,0)).xy;
+        vec2 vu = bilerp(uVel, p + vec2(0,1)).xy, vd = bilerp(uVel, p - vec2(0,1)).xy;
+        float curl = 0.5 * (vr.y - vl.y - vu.x + vd.x);
+        float s = clamp(curl * 9.0, -1.0, 1.0);
+        w = mix(vec3(0.86, 0.92, 0.90), s > 0.0 ? vec3(0.22, 0.52, 0.80) : vec3(0.90, 0.48, 0.22), abs(s));
+      }
+      w *= 0.84 + 0.16 * smoothstep(0.0, 3.0, -sd);
+      w += 0.06 * smoothstep(0.7, 0.95, noise(p * 0.15 + vec2(uTime * 0.6, 0.0)));
+      col = w;
+    }
+
+    // hover tile
+    if(tq == vec2(uHover)){
+      float e2 = min(min(fq.x, 1.0 - fq.x), min(fq.y, 1.0 - fq.y));
+      if(e2 < 0.035 && fract((fq.x + fq.y) * 6.0) < 0.6) col = vec3(0.98, 0.98, 0.92);
+    }
+
+    vec2 uv = vUv - 0.5;
+    col *= mix(0.88, 1.02, smoothstep(0.8, 0.2, length(uv * vec2(1.0, 1.25))));
+    col += (hash(gl_FragCoord.xy) - 0.5) * 0.02;
+    o = vec4(col, 1.0);
+  }`;
+
+  function compile(type, src){
+    const s = gl.createShader(type); gl.shaderSource(s, src); gl.compileShader(s);
+    if(!gl.getShaderParameter(s, gl.COMPILE_STATUS)) throw new Error(gl.getShaderInfoLog(s));
+    return s;
+  }
+  function prog(fs){
+    const p = gl.createProgram();
+    gl.attachShader(p, compile(gl.VERTEX_SHADER, VERT)); gl.attachShader(p, compile(gl.FRAGMENT_SHADER, fs));
+    gl.linkProgram(p);
+    if(!gl.getProgramParameter(p, gl.LINK_STATUS)) throw new Error(gl.getProgramInfoLog(p));
+    const u = {}; const n = gl.getProgramParameter(p, gl.ACTIVE_UNIFORMS);
+    for(let i = 0; i < n; i++){ const info = gl.getActiveUniform(p, i); u[info.name] = gl.getUniformLocation(p, info.name); }
+    return {p, u};
+  }
+  let P;
+  try { P = { advect: prog(ADVECT), forces: prog(FORCES), div: prog(DIVERGE), jacobi: prog(JACOBI), project: prog(PROJECT), draw: prog(DRAW) }; }
+  catch(e){ console.error(e); fail('The water shaders could not compile on this device.'); return; }
+  gl.bindVertexArray(gl.createVertexArray());
+
+  function tex(data){
+    const t = gl.createTexture(); gl.bindTexture(gl.TEXTURE_2D, t);
+    gl.texImage2D(gl.TEXTURE_2D, 0, gl.RGBA32F, SW, SH, 0, gl.RGBA, gl.FLOAT, data || null);
+    gl.texParameteri(gl.TEXTURE_2D, gl.TEXTURE_MIN_FILTER, gl.NEAREST); gl.texParameteri(gl.TEXTURE_2D, gl.TEXTURE_MAG_FILTER, gl.NEAREST);
+    gl.texParameteri(gl.TEXTURE_2D, gl.TEXTURE_WRAP_S, gl.CLAMP_TO_EDGE); gl.texParameteri(gl.TEXTURE_2D, gl.TEXTURE_WRAP_T, gl.CLAMP_TO_EDGE);
+    return t;
+  }
+  function target(){ const t = tex(); const f = gl.createFramebuffer(); gl.bindFramebuffer(gl.FRAMEBUFFER, f);
+    gl.framebufferTexture2D(gl.FRAMEBUFFER, gl.COLOR_ATTACHMENT0, gl.TEXTURE_2D, t, 0);
+    if(gl.checkFramebufferStatus(gl.FRAMEBUFFER) !== gl.FRAMEBUFFER_COMPLETE) throw new Error('fbo'); return {t, f}; }
+  function pair(){ return {a: target(), b: target(), swap(){ const x = this.a; this.a = this.b; this.b = x; }}; }
+  let geoTex, vel, dye, pres, divT;
+  try { geoTex = tex(); vel = pair(); dye = pair(); pres = pair(); divT = target(); }
+  catch(e){ fail('This device cannot hold the water grid.'); return; }
+
+  function uploadGeo(){ gl.bindTexture(gl.TEXTURE_2D, geoTex); gl.texSubImage2D(gl.TEXTURE_2D, 0, 0, 0, SW, SH, gl.RGBA, gl.FLOAT, geo); }
+  function clearAll(){ for(const tg of [vel.a, vel.b, dye.a, dye.b, pres.a, pres.b, divT]){ gl.bindFramebuffer(gl.FRAMEBUFFER, tg.f); gl.clearColor(0,0,0,0); gl.clear(gl.COLOR_BUFFER_BIT); } }
+
+  const SIM = { inflow: 0.55, nu: 0.06, eps: 0.12, iters: 60 };
+  function run(p, dst, binds, setU){
+    gl.bindFramebuffer(gl.FRAMEBUFFER, dst.f); gl.viewport(0, 0, SW, SH); gl.useProgram(p.p);
+    let unit = 0;
+    for(const [name, t] of binds){ gl.activeTexture(gl.TEXTURE0 + unit); gl.bindTexture(gl.TEXTURE_2D, t); gl.uniform1i(p.u[name], unit); unit++; }
+    gl.uniform2i(p.u.uSize, SW, SH);
+    if(setU) setU(p.u);
+    gl.drawArrays(gl.TRIANGLES, 0, 3);
+  }
+  let simTime = 0;
+  function step(){
+    const g = ['uGeo', geoTex];
+    run(P.advect, vel.b, [g, ['uVel', vel.a.t], ['uSrc', vel.a.t]], u => { gl.uniform1f(u.uDt, 1.0); gl.uniform1f(u.uIn, SIM.inflow); gl.uniform1i(u.uMode, 0); }); vel.swap();
+    run(P.advect, dye.b, [g, ['uVel', vel.a.t], ['uSrc', dye.a.t]], u => { gl.uniform1f(u.uDt, 1.0); gl.uniform1f(u.uIn, SIM.inflow); gl.uniform1i(u.uMode, 1); }); dye.swap();
+    run(P.forces, vel.b, [g, ['uVel', vel.a.t]], u => { gl.uniform1f(u.uNu, SIM.nu); gl.uniform1f(u.uEps, SIM.eps); gl.uniform1f(u.uIn, SIM.inflow); }); vel.swap();
+    run(P.div, divT, [g, ['uVel', vel.a.t]]);
+    for(let i = 0; i < SIM.iters; i++){ run(P.jacobi, pres.b, [g, ['uP', pres.a.t], ['uDiv', divT.t]]); pres.swap(); }
+    run(P.project, vel.b, [g, ['uP', pres.a.t], ['uVel', vel.a.t]], u => gl.uniform1f(u.uIn, SIM.inflow)); vel.swap();
+    simTime++;
+  }
+
+  // ---------- measuring ----------
+  const pBuf = new Float32Array(SW * SH * 4), vBuf = new Float32Array(SW * SH * 4);
+  let effortEMA = null, swirlEMA = null, settled = 0;
+  function measure(){
+        gl.bindFramebuffer(gl.FRAMEBUFFER, vel.a.f); gl.readPixels(0, 0, SW, SH, gl.RGBA, gl.FLOAT, vBuf);
+    let dead = 0, total = 0, ws = 0, wn = 0;
+    for(let y = 1; y < SH - 1; y++) for(let x = 1; x < SW - 1; x++){
+      const i = y * SW + x; if(typeArr[i] !== 0 || sdfArr[i] > -1.0) continue;
+      const sp = Math.hypot(vBuf[i * 4], vBuf[i * 4 + 1]);
+      total++; if(sp < 0.2 * SIM.inflow) dead++;
+      if(sdfArr[i] <= -2.5){
+        const w = 0.5 * (vBuf[(i + 1) * 4 + 1] - vBuf[(i - 1) * 4 + 1] - vBuf[(i + SW) * 4] + vBuf[(i - SW) * 4]);
+        ws += Math.abs(w); wn++;
+      }
+    }
+    const e = total ? dead / total : 0, s = wn ? ws / wn : 0;
+    effortEMA = effortEMA === null ? e : effortEMA * 0.7 + e * 0.3;
+    swirlEMA = swirlEMA === null ? s : swirlEMA * 0.7 + s * 0.3;
+    settled++;
+  }
+
+  // ---------- UI ----------
+  const $ = id => document.getElementById(id);
+  const EFFORT_SCALE = 100, SWIRL_SCALE = 1000;
+  const STARS = [null, Infinity, 0, 0]; // thresholds set below (effort units)
+  STARS[2] = 2.3; STARS[3] = 1.75;
+  let best = null;
+  try { const b = localStorage.getItem('elbowroom-best'); if(b) best = parseFloat(b); } catch(e){}
+  function starCount(e){ return e <= STARS[3] ? 3 : e <= STARS[2] ? 2 : 1; }
+  function renderUI(){
+    const effort = $('effort'), bar = $('effortBar'), stars = $('stars'), msg = $('msg');
+    if(!isConnected){
+      effort.textContent = '—'; bar.style.width = '0%';
+      stars.innerHTML = '<span class="off">★★★</span>'; stars.setAttribute('aria-label', 'No stars yet');
+      msg.textContent = 'The pipe is broken somewhere. Join the pump on the left to the tank on the right.';
+    } else if(settled < 20){
+      effort.textContent = '…'; bar.style.width = '0%';
+      stars.innerHTML = '<span class="off">★★★</span>';
+      msg.textContent = 'Water is running. Give it a few seconds to settle before the gauge reads true.';
+    } else {
+      const e = effortEMA * EFFORT_SCALE, s = swirlEMA * SWIRL_SCALE;
+      effort.textContent = e.toFixed(1) + '%';
+      bar.style.width = Math.min(100, e / 4 * 100).toFixed(0) + '%';
+      const n = starCount(e);
+      stars.innerHTML = '★'.repeat(n) + '<span class="off">' + '★'.repeat(3 - n) + '</span>';
+      stars.setAttribute('aria-label', n + ' of 3 stars');
+      msg.textContent = n === 3 ? 'Beautifully smooth. The water barely notices the turns.'
+        : n === 2 ? 'Better. A few corners still spin the water into whirlpools.'
+        : 'The water fights every sharp corner. Try gentler bends or a guide vane.';
+      if(settled > 24 && (best === null || e < best - 0.05)){ best = e; try { localStorage.setItem('elbowroom-best', String(best)); } catch(err){} }
+    }
+    $('best').textContent = best === null ? '' : 'Your best: ' + best.toFixed(1) + '% dead water';
+  }
+
+  let tool = 2;
+  document.querySelectorAll('#pieces .piece').forEach(b => b.addEventListener('click', () => {
+    tool = parseInt(b.dataset.p, 10);
+    document.querySelectorAll('#pieces .piece').forEach(x => x.setAttribute('aria-pressed', x === b ? 'true' : 'false'));
+  }));
+  let swirlView = false;
+  $('swirlView').addEventListener('click', e => { swirlView = !swirlView; e.currentTarget.setAttribute('aria-pressed', String(swirlView)); });
+  $('reset').addEventListener('click', () => { freshGrid(); layoutChanged(); });
+
+  function layoutChanged(){
+    buildGeo(); uploadGeo(); clearAll();
+    effortEMA = null; swirlEMA = null; settled = 0; simTime = 0;
+    renderUI();
+  }
+  function tileAt(e){
+    const r = canvas.getBoundingClientRect();
+    const c = Math.floor((e.clientX - r.left) / r.width * COLS), row = Math.floor((e.clientY - r.top) / r.height * ROWS);
+    if(c < 0 || c >= COLS || row < 0 || row >= ROWS) return null;
+    return [c, row];
+  }
+  function act(c, row, rotateOnly){
+    const cell = grid[row][c];
+    if(cell === 'rock') return;
+    if(rotateOnly){ if(cell){ cell.r = (cell.r + 1) % 4; layoutChanged(); } return; }
+    if(tool === 0){ if(cell){ grid[row][c] = null; layoutChanged(); } return; }
+    if(cell && cell.p === tool) cell.r = (cell.r + 1) % 4;
+    else grid[row][c] = {p: tool, r: cell ? cell.r : 0};
+    layoutChanged();
+  }
+  let hover = [-1, -1];
+  canvas.addEventListener('pointermove', e => { const t = tileAt(e); hover = t ? [t[0], ROWS - 1 - t[1]] : [-1, -1]; hoverTop = t; });
+  canvas.addEventListener('pointerleave', () => { hover = [-1, -1]; hoverTop = null; });
+  let hoverTop = null;
+  canvas.addEventListener('click', e => { const t = tileAt(e); if(t) act(t[0], t[1], false); });
+  window.addEventListener('keydown', e => { if((e.key === 'r' || e.key === 'R') && hoverTop && document.activeElement === document.body) act(hoverTop[0], hoverTop[1], true); });
+
+  // markers
+  $('mIn').style.top = ((LEVEL.inRow + 0.5) / ROWS * 100) + '%';
+  $('mOut').style.top = ((LEVEL.outRow + 0.5) / ROWS * 100) + '%';
+
+  // ---------- loop ----------
+  function resize(){
+    const dpr = Math.min(window.devicePixelRatio || 1, 2), r = canvas.getBoundingClientRect();
+    const w = Math.max(1, Math.round(r.width * dpr)), h = Math.max(1, Math.round(r.height * dpr));
+    if(canvas.width !== w || canvas.height !== h){ canvas.width = w; canvas.height = h; }
+  }
+  let frameNo = 0;
+  function frame(t){
+    resize();
+    if(isConnected){
+      step(); step();
+      if(++frameNo % 15 === 0){ measure(); renderUI(); }
+    }
+    gl.bindFramebuffer(gl.FRAMEBUFFER, null); gl.viewport(0, 0, canvas.width, canvas.height);
+    const d = P.draw; gl.useProgram(d.p);
+    [['uGeo', geoTex], ['uDye', dye.a.t], ['uVel', vel.a.t]].forEach(([n, tx], i) => { gl.activeTexture(gl.TEXTURE0 + i); gl.bindTexture(gl.TEXTURE_2D, tx); gl.uniform1i(d.u[n], i); });
+    gl.uniform2i(d.u.uSize, SW, SH); gl.uniform2i(d.u.uHover, hover[0], hover[1]);
+    gl.uniform1i(d.u.uTile, T); gl.uniform1i(d.u.uSwirl, swirlView ? 1 : 0); gl.uniform1i(d.u.uLive, isConnected ? 1 : 0);
+    gl.uniform1f(d.u.uTime, t / 1000);
+    gl.drawArrays(gl.TRIANGLES, 0, 3);
+    requestAnimationFrame(frame);
+  }
+  layoutChanged();
+  requestAnimationFrame(frame);
+
+  window.__elbow = {
+    load(cells){ grid = Array.from({length:ROWS}, () => Array(COLS).fill(null)); for(const [c,r] of LEVEL.rocks) grid[r][c] = 'rock'; for(const [c,r,p,rot] of cells) grid[r][c] = {p, r:rot}; layoutChanged(); },
+    read(){ return {connected: isConnected, effort: effortEMA === null ? null : effortEMA * EFFORT_SCALE, swirl: swirlEMA === null ? null : swirlEMA * SWIRL_SCALE, settled}; }
+  };
+})();
+</script>
+
+
+</body>
+</html>
